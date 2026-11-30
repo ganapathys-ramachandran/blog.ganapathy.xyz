@@ -1,0 +1,28 @@
+{{- /*
+  Returns (dict "content" HTML "toc" slice-of-dicts) for a page.
+  Imported Blogger posts are raw HTML without heading ids, so ids are added here for <h2>/<h3>.
+  Headings that already have an id (Markdown posts) keep it.
+*/ -}}
+{{- $content := string .Content }}
+{{- $items := slice }}
+{{- $seen := dict }}
+{{- range findRESubmatch `<h([23])((?:\s[^>]*)?)>(.*?)</h[23]>` $content }}
+  {{- $full := index . 0 }}
+  {{- $level := index . 1 }}
+  {{- $attrs := index . 2 }}
+  {{- $inner := index . 3 }}
+  {{- $text := $inner | plainify | htmlUnescape | strings.TrimSpace }}
+  {{- if $text }}
+    {{- $id := "" }}
+    {{- with findRESubmatch `id="([^"]+)"` $attrs 1 }}{{ $id = index (index . 0) 1 }}{{ end }}
+    {{- if not $id }}
+      {{- $id = $text | anchorize | default "section" }}
+      {{- $n := index $seen $id | default 0 }}
+      {{- $seen = merge $seen (dict $id (add $n 1)) }}
+      {{- if $n }}{{ $id = printf "%s-%d" $id (add $n 1) }}{{ end }}
+      {{- $content = replace $content $full (printf "<h%s id=\"%s\"%s>%s</h%s>" $level $id $attrs $inner $level) 1 }}
+    {{- end }}
+    {{- $items = $items | append (dict "level" $level "id" $id "text" $text) }}
+  {{- end }}
+{{- end }}
+{{- return (dict "content" $content "toc" $items) }}

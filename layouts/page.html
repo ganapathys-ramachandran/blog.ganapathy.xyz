@@ -1,7 +1,15 @@
 {{ define "main" }}
-<article class="post">
+{{- $sec := "" }}
+{{- with .GetTerms "categories" }}{{ with index . 0 }}{{ $sec = printf "section-%s" (.Data.Term | urlize) }}{{ end }}{{ end }}
+{{- $ct := partial "content-toc.html" . }}
+<div class="progress {{ $sec }}" aria-hidden="true"></div>
+<article class="post" data-pagefind-body>
   <header>
     {{ partial "section-label.html" . }}
+    {{- with .GetTerms "categories" }}{{ with index . 0 }}
+    <span hidden data-pagefind-meta="section">{{ .Title }}</span>
+    <span hidden data-pagefind-meta="sectionslug">{{ .Data.Term | urlize }}</span>
+    {{- end }}{{ end }}
     <h1>{{ .Title }}</h1>
     <p class="meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read
@@ -10,10 +18,21 @@
       {{- end }}
     </p>
   </header>
+  {{- /* Show an outline only where it helps: longer reads with several sections. */}}
+  {{- if and (ge .ReadingTime 5) (ge (len $ct.toc) 3) }}
+  <details class="toc {{ $sec }}"{{ if le (len $ct.toc) 12 }} open{{ end }}>
+    <summary>In this post</summary>
+    <ol>
+      {{- range $ct.toc }}
+      <li class="toc-h{{ .level }}"><a href="#{{ .id }}">{{ .text }}</a></li>
+      {{- end }}
+    </ol>
+  </details>
+  {{- end }}
   <div class="content">
-    {{ .Content }}
+    {{ $ct.content | safeHTML }}
   </div>
-  <footer class="post-footer">
+  <footer class="post-footer" data-pagefind-ignore>
     {{ partial "author.html" . }}
     {{- with site.Params.kofi }}
     <div class="support">
@@ -21,9 +40,11 @@
       {{ partial "kofi.html" (dict "user" . "label" "Buy me a coffee on Ko-fi") }}
     </div>
     {{- end }}
-    <nav class="pager" aria-label="More posts">
-      {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
-      {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    {{ partial "related.html" . }}
+    {{ partial "comments.html" . }}
+    <nav class="pager" aria-label="Newer and older posts">
+      {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span class="meta">Newer</span>{{ .Title }}</a>{{ end }}
+      {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span class="meta">Older</span>{{ .Title }}</a>{{ end }}
     </nav>
   </footer>
 </article>

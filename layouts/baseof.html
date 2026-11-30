@@ -10,5 +10,6 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  <script type="module" src="{{ "js/site.js" | relURL }}"></script>
 </body>
 </html>

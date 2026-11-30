@@ -1,0 +1,7 @@
+{{- /* Privacy-friendly page counting via GoatCounter's no-JavaScript pixel endpoint. No cookies. */ -}}
+{{- with site.Params.goatcounter }}
+{{- $code := . | urlize }}
+{{- $path := $.RelPermalink }}
+{{- $title := cond $.IsHome site.Title $.Title }}
+<img class="gc-pixel" src="https://{{ $code }}.goatcounter.com/count?p={{ $path | urlquery }}&amp;t={{ $title | urlquery }}" alt="" width="1" height="1">
+{{- end }}

@@ -1,0 +1,22 @@
+{{- /* Comments via giscus (GitHub Discussions). Hidden until params.giscus.repoId and categoryId are set. */ -}}
+{{- with site.Params.giscus }}{{ if and .repoId .categoryId }}
+<section class="comments" aria-labelledby="comments-h">
+  <h2 id="comments-h">Comments</h2>
+  <p class="meta">Sign in with GitHub to comment. Comments are stored as <a href="https://github.com/{{ .repo }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.</p>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ .repo }}"
+    data-repo-id="{{ .repoId }}"
+    data-category="{{ .category }}"
+    data-category-id="{{ .categoryId }}"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async></script>
+</section>
+{{- end }}{{ end }}

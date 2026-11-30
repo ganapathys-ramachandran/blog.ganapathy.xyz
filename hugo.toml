@@ -13,6 +13,16 @@ disableKinds = ["section"]
   authorBio = "By day I work on secure, distributed systems at Palo Alto Networks. Every now and then my mind segfaults, and the stack trace ends up here as a blog post. Usually about Go, system design or security."
   # Ko-fi username (the part after ko-fi.com/). Leave empty to hide the support button.
   kofi = "ganapathy"
+  # GoatCounter site code (the part before .goatcounter.com). Leave empty to disable counting.
+  # Counting and the visitor total use plain images: no JavaScript, no cookies.
+  goatcounter = ""
+
+  # Comments via giscus (https://giscus.app). Hidden until repoId and categoryId are set.
+  [params.giscus]
+    repo = "ganapathys-ramachandran/blog.ganapathy.xyz"
+    repoId = "R_kgDOWA-cmw"
+    category = "Announcements"   # only maintainers + giscus can start threads here
+    categoryId = "DIC_kwDOWA-cm84DMScv"
 
 [taxonomies]
   tag = "tags"
@@ -40,7 +50,28 @@ disableKinds = ["section"]
   pageRef = "/categories/experiments"
   weight = 30
 
+# "Keep reading" suggestions: shared topics matter most, then same section, then closeness in time.
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = true
+  [[related.indices]]
+    name = "categories"
+    weight = 40
+  [[related.indices]]
+    name = "keywords"
+    weight = 90
+  [[related.indices]]
+    name = "tags"
+    weight = 80
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
 [markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
   [markup.highlight]
     noClasses = false   # emit CSS classes, not inline styles (keeps the CSP strict)
   [markup.goldmark.renderer]

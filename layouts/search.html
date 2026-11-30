@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="search-page">
+  <h1>Search</h1>
+  <label class="visually-hidden" for="search-input">Search posts</label>
+  <input id="search-input" class="search-input" type="search" placeholder="Try “kafka”, “segfault” or “rate limiting”" autocomplete="off" spellcheck="false">
+  <p id="search-status" class="meta" role="status" aria-live="polite"></p>
+  <ol id="search-results" class="search-results"></ol>
+  <noscript><p>Search needs JavaScript. You can browse <a href="{{ "/" | relURL }}">all posts</a> or the <a href="{{ "/tags/" | relURL }}">tags</a> instead.</p></noscript>
+</section>
+<script type="module" src="{{ "js/search.js" | relURL }}"></script>
+{{ end }}

@@ -1,9 +1,16 @@
 <footer class="site-footer">
   <div class="wrap">
+    {{- with site.Params.goatcounter }}
+    <p class="visits">
+      <span>Total visits</span>
+      <img class="visit-count" src="https://{{ . | urlize }}.goatcounter.com/counter/TOTAL.svg?no_branding=1" alt="Total visits to this blog" height="24" loading="lazy">
+    </p>
+    {{- end }}
     <p>
       © {{ now.Year }} <a href="{{ site.Params.homepage }}">{{ site.Params.author }}</a>
       · <a href="{{ "/tags/" | relURL }}">Tags</a>
       · <a href="{{ "/index.xml" | relURL }}">RSS</a>
     </p>
   </div>
+  {{ partial "analytics.html" . }}
 </footer>

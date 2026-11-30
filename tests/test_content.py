@@ -52,11 +52,45 @@ class BuiltSiteTest(unittest.TestCase):
             url = json.loads(p.read_text(encoding="utf-8").split("\n\n", 1)[0])["url"]
             self.assertTrue((PUBLIC / url.lstrip("/")).is_file(), f"missing {url}")
 
-    def test_pages_have_csp_and_no_scripts(self):
+    def test_pages_have_csp_and_only_allowed_scripts(self):
+        """Scripts must be external files from this site (or giscus); no inline JavaScript."""
+        script_tag = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
         for page in PUBLIC.rglob("*.html"):
+            if "pagefind" in page.parts:
+                continue
             text = page.read_text(encoding="utf-8")
             self.assertIn("Content-Security-Policy", text, page)
-            self.assertNotRegex(text, r"<script\b", page)
+            self.assertNotIn("'unsafe-inline'", text, page)
+            self.assertNotIn("'unsafe-eval'", text, page)
+            for attrs, body in script_tag.findall(text):
+                self.assertFalse(body.strip(), f"inline script in {page}")
+                src = re.search(r'src="?([^"\s>]+)', attrs)
+                self.assertIsNotNone(src, f"script without src in {page}")
+                self.assertTrue(
+                    src.group(1).startswith("/js/") or src.group(1) == "https://giscus.app/client.js",
+                    f"unexpected script {src.group(1)} in {page}",
+                )
+
+    def test_site_works_without_js(self):
+        """Core content must not depend on JavaScript: posts render server-side."""
+        post = PUBLIC / "2020/12/secure-coding-practices-in-go.html"
+        text = post.read_text(encoding="utf-8")
+        self.assertIn("<pre", text)
+        self.assertIn("data-pagefind-body", text)
+
+    def test_preview_cards_exist(self):
+        for page in [PUBLIC / "index.html", PUBLIC / "2025/05/neo4j-quirks-what-you-should-know.html"]:
+            m = re.search(r'og:image"? content="?https://blog\.ganapathy\.xyz/([^" >]+)', page.read_text(encoding="utf-8"))
+            self.assertIsNotNone(m, page)
+            self.assertTrue((PUBLIC / m.group(1)).is_file(), m.group(1))
+
+    def test_long_posts_have_unique_toc_anchors(self):
+        text = (PUBLIC / "2020/12/secure-coding-practices-in-go.html").read_text(encoding="utf-8")
+        ids = re.findall(r'<h[23] id="?([^" >]+)', text)
+        self.assertGreater(len(ids), 3)
+        self.assertEqual(len(ids), len(set(ids)))
+        for anchor in re.findall(r'class="?toc-h[23]"?><a href="?#([^" >]+)', text):
+            self.assertIn(anchor, ids)
 
     def test_section_pages_are_built(self):
         for slug in ("stack-traces", "learnings", "experiments"):

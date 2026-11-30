@@ -6,5 +6,7 @@ draft = true
 # "Learnings" (concepts and guides), "Experiments" (things I built or tried).
 categories = ["Learnings"]
 tags = []
+# Topics used for "Keep reading" suggestions, e.g. ["go", "distributed systems"]
+keywords = []
 +++
 

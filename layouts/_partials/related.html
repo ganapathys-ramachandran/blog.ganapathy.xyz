@@ -1,0 +1,26 @@
+{{- /* Up to 3 related posts: Hugo's related index first, topped up from the same section. */ -}}
+{{- $page := . }}
+{{- $related := first 3 (site.RegularPages.Related $page) }}
+{{- if lt (len $related) 3 }}
+  {{- with $page.GetTerms "categories" }}{{ with index . 0 }}
+    {{- range .Pages }}
+      {{- if and (lt (len $related) 3) (ne .RelPermalink $page.RelPermalink) (not (in $related .)) }}
+        {{- $related = $related | append . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}{{ end }}
+{{- end }}
+{{- with $related }}
+<section class="related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading</h2>
+  <ul>
+    {{- range . }}
+    <li>
+      {{ partial "section-label.html" . }}
+      <a class="related-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="meta">{{ .ReadingTime }} min read</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

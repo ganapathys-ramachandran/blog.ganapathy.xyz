@@ -100,6 +100,70 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .list-head h1 { margin: 0 0 0.4rem; font-size: clamp(1.6rem, 4.5vw, 2.1rem); color: var(--sec, var(--fg)); }
 .lead-small { color: var(--muted); margin: 0; }
 
+/* Reading progress: pure CSS scroll-driven animation; hidden where unsupported. */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--sec, var(--accent)); transform-origin: 0 50%; transform: scaleX(0); z-index: 10; display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; animation: progress-grow linear both; animation-timeline: scroll(root block); }
+}
+@keyframes progress-grow { to { transform: scaleX(1); } }
+
+/* Table of contents */
+.toc { border: 1px solid var(--rule); border-left: 3px solid var(--sec, var(--accent)); border-radius: 8px; padding: 0.75rem 1rem; margin: 0 0 1.75rem; font-size: 0.95rem; }
+.toc summary { cursor: pointer; font-weight: 600; }
+.toc ol { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.toc li { padding: 0.15rem 0; }
+.toc .toc-h3 { padding-left: 1rem; font-size: 0.9rem; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+.content h2[id], .content h3[id] { scroll-margin-top: 1rem; }
+
+/* Related posts */
+.related { margin: 0 0 1.5rem; }
+.related h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+.related ul { list-style: none; margin: 0; padding: 0; }
+.related li { padding: 0.6rem 0; border-top: 1px solid var(--rule); display: grid; gap: 0.1rem; }
+.related li:first-child { border-top: 0; }
+.related .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.related-title { color: var(--fg); text-decoration: none; font-weight: 600; }
+.related-title:hover { color: var(--accent); }
+.pager a { display: grid; gap: 0.1rem; text-decoration: none; max-width: 48%; }
+.pager .meta { font-size: 0.8rem; }
+
+/* Copy button on code blocks (added by js/site.js) */
+.code-wrap { position: relative; margin: 1rem 0; }
+.code-wrap pre { margin: 0; }
+.copy-code {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  font: 600 0.75rem/1 system-ui, sans-serif; padding: 0.35rem 0.6rem; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--bg); color: var(--muted); cursor: pointer;
+  opacity: 0; transition: opacity 0.15s;
+}
+.code-wrap:hover .copy-code, .copy-code:focus-visible { opacity: 1; }
+@media (hover: none) { .copy-code { opacity: 0.9; } }
+.copy-code:hover { color: var(--fg); }
+
+/* Search */
+.search-page { padding-top: 2.5rem; }
+.search-page h1 { margin: 0 0 1rem; }
+.search-input {
+  width: 100%; font: inherit; font-size: 1.1rem; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rule); border-radius: 10px; background: var(--code-bg); color: var(--fg);
+}
+.search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-results { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.search-results li { padding: 0.85rem 0; border-top: 1px solid var(--rule); display: grid; gap: 0.2rem; }
+.search-results .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.result-title { color: var(--fg); font-weight: 600; text-decoration: none; }
+.result-title:hover { color: var(--accent); }
+.result-excerpt { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.result-excerpt mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--fg); border-radius: 3px; padding: 0 0.1em; }
+
+/* Comments (giscus iframe) */
+.comments { margin: 0 0 1.5rem; }
+.comments h2 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+.giscus, .giscus-frame { width: 100%; border: none; color-scheme: normal; }
+.giscus-frame { min-height: 150px; }
+
 .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
 
 /* Post */
@@ -137,3 +201,6 @@ pre code { background: none; padding: 0; }
 
 .site-footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1rem 0 2rem; color: var(--muted); font-size: 0.9rem; }
 .site-footer a { color: inherit; }
+.visits { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
+.visit-count { height: 24px; width: auto; border-radius: 4px; }
+.gc-pixel { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

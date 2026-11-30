@@ -1,0 +1,35 @@
+{{- /*
+  Returns a 1200x630 link-preview card for the page, drawn at build time:
+  section-colored base (assets/og/*.png, see tools/make_og_bases.py) + section name + title + byline.
+*/ -}}
+{{- $slug := "default" }}
+{{- $label := "" }}
+{{- $color := "#8ab4f8" }}
+{{- $colors := dict "stack-traces" "#fb923c" "learnings" "#8ab4f8" "experiments" "#5fd39a" }}
+{{- with .GetTerms "categories" }}{{ with index . 0 }}
+  {{- $slug = .Data.Term | urlize }}
+  {{- $label = .Title | upper }}
+  {{- $color = index $colors $slug | default $color }}
+{{- end }}{{ end }}
+{{- if eq .Kind "term" }}{{ if eq .Data.Plural "categories" }}
+  {{- $slug = .Data.Term | urlize }}
+  {{- $color = index $colors $slug | default $color }}
+{{- end }}{{ end }}
+
+{{- $title := .Title }}
+{{- if .IsHome }}{{ $title = site.Params.description }}{{ $label = site.Title | upper }}{{ end }}
+{{- if eq .Kind "term" }}{{ $title = .Description | default .Title }}{{ $label = .Title | upper }}{{ end }}
+
+{{- $size := 64 }}
+{{- if gt (len $title) 70 }}{{ $size = 54 }}{{ end }}
+{{- if gt (len $title) 110 }}{{ $size = 46 }}{{ end }}
+
+{{- $base := resources.Get (printf "og/%s.png" $slug) | default (resources.Get "og/default.png") }}
+{{- $filters := slice }}
+{{- with $label }}
+  {{- $filters = $filters | append (images.Text . (dict "color" $color "size" 30 "x" 80 "y" 70)) }}
+{{- end }}
+{{- $filters = $filters | append (images.Text $title (dict "color" "#e6e6e3" "size" $size "linespacing" 10 "x" 80 "y" 130)) }}
+{{- $filters = $filters | append (images.Text (printf "%s  ·  %s" site.Params.author "blog.ganapathy.xyz") (dict "color" "#a0a4a8" "size" 28 "x" 80 "y" 555)) }}
+{{- $img := $base | images.Filter $filters }}
+{{- return $img }}
