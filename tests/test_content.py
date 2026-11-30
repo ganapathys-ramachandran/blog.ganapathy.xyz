@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "content" / "posts"
 PUBLIC = ROOT / "public"
+SECTIONS = {"Stack traces", "Learnings", "Experiments"}
 UNSAFE = re.compile(r"<\s*(script|iframe|object|embed|style|form)\b|\son\w+\s*=|javascript:", re.I)
 
 
@@ -32,6 +33,17 @@ class ContentTest(unittest.TestCase):
         self.assertEqual(len(urls), len(set(urls)), "duplicate URLs")
         self.assertGreaterEqual(len(urls), 41)
 
+    def test_every_post_is_in_exactly_one_section(self):
+        for p in POSTS.iterdir():
+            text = p.read_text(encoding="utf-8")
+            if p.suffix == ".html":
+                cats = json.loads(text.split("\n\n", 1)[0]).get("categories", [])
+            else:  # markdown posts with TOML front matter
+                m = re.search(r"^categories\s*=\s*\[(.*?)\]", text, re.M)
+                cats = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+            self.assertEqual(len(cats), 1, f"{p.name}: needs exactly one section, got {cats}")
+            self.assertIn(cats[0], SECTIONS, p.name)
+
 
 @unittest.skipUnless((PUBLIC / "index.html").exists(), "run `hugo` first to check the built site")
 class BuiltSiteTest(unittest.TestCase):
@@ -45,6 +57,10 @@ class BuiltSiteTest(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             self.assertIn("Content-Security-Policy", text, page)
             self.assertNotRegex(text, r"<script\b", page)
+
+    def test_section_pages_are_built(self):
+        for slug in ("stack-traces", "learnings", "experiments"):
+            self.assertTrue((PUBLIC / slug / "index.html").is_file(), slug)
 
     def test_feed_and_404_exist(self):
         self.assertTrue((PUBLIC / "index.xml").is_file())

@@ -1,0 +1,3 @@
+{{- with .GetTerms "categories" }}{{ with index . 0 -}}
+<a class="section-label section-{{ .Data.Term | urlize }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+{{- end }}{{ end -}}

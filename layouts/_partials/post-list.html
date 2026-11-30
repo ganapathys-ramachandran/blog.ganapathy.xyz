@@ -1,11 +1,15 @@
-{{- range .GroupByDate "2006" }}
+{{- $showSection := .showSection }}
+{{- range .pages.GroupByDate "2006" }}
 <section class="year" aria-labelledby="y{{ .Key }}">
   <h2 id="y{{ .Key }}">{{ .Key }}</h2>
   <ul class="posts">
     {{- range .Pages }}
     <li>
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <span class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time> · {{ .ReadingTime }} min</span>
+      <span class="meta">
+        {{- if $showSection }}{{ partial "section-label.html" . }} · {{ end -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time> · {{ .ReadingTime }} min
+      </span>
     </li>
     {{- end }}
   </ul>

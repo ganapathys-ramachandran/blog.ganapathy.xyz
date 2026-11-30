@@ -1,9 +1,24 @@
 {{ define "main" }}
 <section class="intro">
-  <h1>{{ site.Title }}</h1>
-  <p>{{ site.Params.description }}</p>
+  <h1 class="visually-hidden">{{ site.Title }}</h1>
+  <p class="lead">{{ site.Params.description }}</p>
   {{- with site.Params.kofi }}{{ partial "kofi.html" (dict "user" .) }}{{ end }}
 </section>
+
+<nav class="shelves" aria-label="Sections">
+  {{- range site.Menus.main }}
+  {{- with .Page }}
+  <a class="shelf section-{{ .Data.Term | urlize }}" href="{{ .RelPermalink }}">
+    <span class="shelf-name">{{ .Title }}</span>
+    <span class="shelf-desc">{{ .Description }}</span>
+    <span class="shelf-count">{{ len .Pages }} posts →</span>
+  </a>
+  {{- end }}
+  {{- end }}
+</nav>
+
 {{ partial "author.html" . }}
-{{ partial "post-list.html" (where site.RegularPages "Section" "posts") }}
+
+<h2 class="all-posts">All posts</h2>
+{{ partial "post-list.html" (dict "pages" (where site.RegularPages "Section" "posts") "showSection" true) }}
 {{ end }}

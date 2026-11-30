@@ -20,6 +20,14 @@ hugo server --buildDrafts               # preview at http://localhost:1313
 
 Set `draft = false` when ready. New posts get URLs like `/2026/12/my-new-post.html`.
 
+Every post belongs to exactly one section (set `categories` in front matter; tests enforce it):
+
+| Section | URL | For |
+|---|---|---|
+| Stack traces | `/stack-traces/` | thoughts, opinions, gotchas |
+| Learnings | `/learnings/` | concepts and guides |
+| Experiments | `/experiments/` | things I built or tried |
+
 ## Ko-fi
 
 Set `params.kofi` in `hugo.toml` to your Ko-fi username to show a "Support on Ko-fi" button

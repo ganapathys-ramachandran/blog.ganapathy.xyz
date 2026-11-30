@@ -1,13 +1,16 @@
 {{ define "main" }}
 {{- if eq .Kind "taxonomy" }}
-<h1>Tags</h1>
+<h1>{{ .Title }}</h1>
 <ul class="tags">
   {{- range .Data.Terms.ByCount }}
   <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="meta">{{ .Count }}</span></li>
   {{- end }}
 </ul>
 {{- else }}
-<h1>{{ .Title }}</h1>
-{{ partial "post-list.html" .Pages }}
+<header class="list-head{{ if eq .Data.Plural "categories" }} section-{{ .Data.Term | urlize }}{{ end }}">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p class="lead-small">{{ . }}</p>{{ end }}
+</header>
+{{ partial "post-list.html" (dict "pages" .Pages "showSection" (ne .Data.Plural "categories")) }}
 {{- end }}
 {{ end }}

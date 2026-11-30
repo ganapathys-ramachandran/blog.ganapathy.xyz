@@ -3,10 +3,11 @@
     <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
     <nav aria-label="Site">
       <ul>
-        <li><a href="{{ "/" | relURL }}">Posts</a></li>
-        <li><a href="{{ "/tags/" | relURL }}">Tags</a></li>
+        {{- $current := . }}
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
         <li><a href="{{ site.Params.homepage }}">Profile</a></li>
-        <li><a href="{{ "/index.xml" | relURL }}">RSS</a></li>
         {{- if and site.Params.kofi (not .IsHome) }}{{/* home page already shows a Ko-fi button in its intro */}}
         <li>{{ partial "kofi.html" (dict "user" site.Params.kofi "class" "kofi kofi-small") }}</li>
         {{- end }}

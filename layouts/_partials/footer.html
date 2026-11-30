@@ -1,5 +1,9 @@
 <footer class="site-footer">
   <div class="wrap">
-    <p>© {{ now.Year }} <a href="{{ site.Params.homepage }}">{{ site.Params.author }}</a> · <a href="{{ "/index.xml" | relURL }}">RSS</a></p>
+    <p>
+      © {{ now.Year }} <a href="{{ site.Params.homepage }}">{{ site.Params.author }}</a>
+      · <a href="{{ "/tags/" | relURL }}">Tags</a>
+      · <a href="{{ "/index.xml" | relURL }}">RSS</a>
+    </p>
   </div>
 </footer>

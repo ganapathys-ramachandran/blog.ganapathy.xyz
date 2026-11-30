@@ -5,7 +5,7 @@ enableRobotsTXT = true
 disableKinds = ["section"]
 
 [params]
-  description = "Stack traces from a mind that occasionally segfaults: notes on distributed systems, Go, system design and security."
+  description = "Stack traces of my mind. No guarantees, but they compiled for me."
   author = "Ganapathy Subramanian Ramachandran"
   homepage = "https://www.ganapathy.xyz"
   linkedin = "https://linkedin.com/in/ganapathysubramanianr"
@@ -16,11 +16,29 @@ disableKinds = ["section"]
 
 [taxonomies]
   tag = "tags"
+  category = "categories"   # the three sections: Stack traces, Learnings, Experiments
 
 [permalinks]
   # New posts use the same shape as the old Blogger URLs. Imported posts pin `url` in front matter.
   [permalinks.page]
     posts = "/:year/:month/:slug.html"
+  # Sections live at the top level: /stack-traces/, /learnings/, /experiments/
+  [permalinks.term]
+    categories = "/:slug/"
+
+# Top navigation. Every post must belong to exactly one of these (tests enforce it).
+[[menus.main]]
+  name = "Stack traces"
+  pageRef = "/categories/stack-traces"
+  weight = 10
+[[menus.main]]
+  name = "Learnings"
+  pageRef = "/categories/learnings"
+  weight = 20
+[[menus.main]]
+  name = "Experiments"
+  pageRef = "/categories/experiments"
+  weight = 30
 
 [markup]
   [markup.highlight]
