@@ -39,3 +39,17 @@ document.addEventListener("keydown", (e) => {
   if (box) box.focus();
   else window.location.assign("/search/");
 });
+
+// 3) Visitor total: GoatCounter's public count plus visits carried over from Blogger.
+//    Without JavaScript the footer still shows the carried-over number ("40,000+").
+const counter = document.querySelector(".visit-count[data-src]");
+if (counter) {
+  fetch(counter.dataset.src, { credentials: "omit", referrerPolicy: "no-referrer" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      const counted = parseInt(String(d.count ?? "0").replace(/[^0-9]/g, ""), 10) || 0;
+      const total = counted + (parseInt(counter.dataset.offset, 10) || 0);
+      counter.textContent = total.toLocaleString("en-US");
+    })
+    .catch(() => { /* keep the server-rendered fallback */ });
+}

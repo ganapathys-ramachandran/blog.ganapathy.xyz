@@ -1,9 +1,13 @@
 <footer class="site-footer">
   <div class="wrap">
     {{- with site.Params.goatcounter }}
+    {{- $offset := site.Params.visitsOffset | default 0 | int }}
     <p class="visits">
-      <span>Total visits</span>
-      <img class="visit-count" src="https://{{ . | urlize }}.goatcounter.com/counter/TOTAL.svg?no_branding=1" alt="Total visits to this blog" height="24" loading="lazy">
+      <span aria-hidden="true">👀</span>
+      <span>
+        <strong class="visit-count" data-src="https://{{ . | urlize }}.goatcounter.com/counter/TOTAL.json" data-offset="{{ $offset }}">{{ lang.FormatNumberCustom 0 $offset }}+</strong>
+        visits and counting
+      </span>
     </p>
     {{- end }}
     <p>

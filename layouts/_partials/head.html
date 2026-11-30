@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://giscus.app; connect-src 'self'; frame-src https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://giscus.app; connect-src 'self'{{ with site.Params.goatcounter }} https://{{ . | urlize }}.goatcounter.com{{ end }}; frame-src https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' https:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 <title>{{ $title }}</title>

@@ -15,7 +15,9 @@ disableKinds = ["section"]
   kofi = "ganapathy"
   # GoatCounter site code (the part before .goatcounter.com). Leave empty to disable counting.
   # Counting and the visitor total use plain images: no JavaScript, no cookies.
-  goatcounter = ""
+  goatcounter = "ganapathy"
+  # Visits counted on Blogger before the move; added to GoatCounter's total so the count carries over.
+  visitsOffset = 40000
 
   # Comments via giscus (https://giscus.app). Hidden until repoId and categoryId are set.
   [params.giscus]
