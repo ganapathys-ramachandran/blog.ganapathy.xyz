@@ -1,0 +1,55 @@
+{
+  "title": "Self Modifying Code",
+  "date": "2013-04-17T19:52:00.003-07:00",
+  "lastmod": "2013-04-17T21:25:59.794-07:00",
+  "url": "/2013/04/self-modifying-code.html",
+  "tags": [
+    "Self Modifying Code"
+  ],
+  "imported_from": "blogger"
+}
+
+<div>
+Sorry guys. It's been a while.  I'm near the end of Spring Semester with hectic things ahead.<br>
+In the mean time, I thought I would post something for us to chew.<br>
+<br>
+Okay this post is about Self Modifying Code which I came across recently in my course work<br>
+where there was a line "The issues with Binary Translation (VMM) is Self Modifying Code".<br>
+<br>
+&nbsp;Lets not look into VMM aspects, rather I shall restrict myself to the later.<br>
+<br>
+What is Self Modifying Code?<br>
+<br>
+Program that purposely alters its own instructions while executing.<br>
+Something like a chameleon :-)<br>
+<br>
+If we write a code that improperly manipulates a buffer then its a self modifying code :-) leading to crash.<br>
+<br>
+Questions arise as to why we need this kind of code for which I would suggest to read the <a href="http://en.wikipedia.org/wiki/Self-modifying_code" rel="noopener noreferrer">wikipedia</a> article for its usages.<br>
+<br>
+Of-course one can use this to create viruses ! making life difficult for anti-virus programs / honeypots.<br>
+<br>
+It is not the code that gets changed [ Of course it needs to :-) ] but the executable that needs to change while its running. This restricts us to OS specific.<br>
+<br>
+Say suppose we have a program emitting some output. Now lets open the executable using <br>
+hex editor, modify the executable to emit a different one.<br>
+<br>
+If we see windows updates, its evident that program which is in execution is closed, re-written and started again. Can't this be done while the program is in execution?<br>
+<br>
+Consider a huge deployment where there is a small bug with respect to your component.<br>
+The fix is just adding a check or changing some macro.<br>
+<br>
+Instead of rebuilding the entire component,&nbsp; is it possible to write a small piece of code ( a function ) which could tweak into image of running file and fixes the bug by altering it.<br>
+This would be of great help. isn't it ? :-)<br>
+<br>
+So how do we do it?&nbsp; I'm also trying it.<br>
+In the mean time, you guys too can try.<br>
+<br>
+Lets state our objective<br>
+<br>
+a) We know the operating system where our "*.so || *.exe || *.sl" is running.<br>
+b) Our objective is to tweak this executable for a minor fix that was found in site deployment.<br>
+&nbsp;&nbsp;&nbsp; [Note : we are not supposed to restart the process]<br>
+<br>
+Have fun while trying :)<br>
+<br></div>

@@ -1,0 +1,5 @@
+{{- /* Plain link to Ko-fi: no third-party script or iframe, so pages stay fast and the CSP stays strict. */ -}}
+{{- $user := .user | urlize -}}
+<a class="{{ .class | default "kofi" }}" href="https://ko-fi.com/{{ $user }}" target="_blank" rel="noopener noreferrer">
+  <span aria-hidden="true">☕</span> {{ .label | default "Support on Ko-fi" }}
+</a>

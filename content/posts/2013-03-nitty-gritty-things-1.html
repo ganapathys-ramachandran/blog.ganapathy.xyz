@@ -1,0 +1,131 @@
+{
+  "title": "Nitty-Gritty Things - 1",
+  "date": "2013-03-23T10:53:00.000-07:00",
+  "lastmod": "2013-03-23T10:57:13.577-07:00",
+  "url": "/2013/03/nitty-gritty-things-1.html",
+  "tags": [
+    "alarm C",
+    "alarm function",
+    "setfill",
+    "setfill function"
+  ],
+  "imported_from": "blogger"
+}
+
+<div>
+In this blog lets talk about some nitty-gritty implementation stuffs.<br>
+<br>
+Okay. So assuming the reader knows C/C++<br>
+<br>
+a) How to add time restrictions to user input?<br>
+<br>
+To elaborate, we know in C, the user input is read using scanf/getc/getchar and in C++ using cin object.<br>
+<br>
+So our objective is to add some time limit so that user inputs the value before the timeout.<br>
+<br>
+a) You can do by calling a script written in bash/python etc from C code and evaluate.<br>
+b) May be create a thread and fire the thread when timeout happens.<br>
+<br>
+Is there any other way? &lt;Think before scrolling down&gt;<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+. <br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+<br>
+<a href="http://www.gnu.org/software/libc/manual/html_node/Setting-an-Alarm.html" rel="noopener noreferrer">http://www.gnu.org/software/libc/manual/html_node/Setting-an-Alarm.html</a><br>
+<a href="http://pubs.opengroup.org/onlinepubs/009695399/functions/alarm.html" rel="noopener noreferrer">http://pubs.opengroup.org/onlinepubs/009695399/functions/alarm.html</a> <br>
+<br>
+After reading the above links, I came up with this.<br>
+<br>
+#include&lt;stdio.h&gt;<br>
+#include&lt;unistd.h&gt;<br>
+<br>
+#define TIMEOUT 5<br>
+int main()<br>
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int t_iTemp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; while( alarm(TIMEOUT), ( t_iTemp = getchar() ) != EOF )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; putchar(t_iTemp);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>
+<br>
+}<br>
+<br>
+This program waits for 5 secs. If user doesn't input anything, it exits else just echoes the input<br>
+and waits for next 5 secs.<br>
+<br>
+The idea is simple i.e to generate a signal based on timer.<br>
+But the important takeaway is about alarm function.<br><br>Okay lets see one more.<br>
+<br>
+b) Say you are developing a clock app. Now you will have conditions for hours,seconds,mins etc<br>
+<br>
+The thing we will talk is how do you display 00 when the clock moves from 59 in case of mins/secs and 23 in case of hour.<br>
+<br>
+When we think about it, its nothing but printing "00". But remember here we are talking about numbers :-)<br>
+<br>
+What happens when you assign 00 to a integer and print it. It should be printing 0 instead of 00.<br>
+So how do you print an integer as 00. This is what we will be talking.<br>
+<br>
+&lt;Think before scrolling&gt;<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+.<br>
+..<br>
+.<br>
+.<br>
+..<br>
+.<br>
+.<br>
+.<br>
+<br>
+You can use a format specifier :D<br>
+<br>
+int a = 00;<br>
+printf("%d",a) -&gt; 0<br>
+printf("%02d",a) -&gt; 00 <br>
+<br>
+However there are functions which can replicate a given number/character which is the takeaway.<br>
+Check the below link. <br>
+<a href="http://www.cplusplus.com/reference/iomanip/setfill/" rel="noopener noreferrer">http://www.cplusplus.com/reference/iomanip/setfill/</a><br><br>&nbsp;int hrs = 0;<br>
+&nbsp;cout&lt;&lt;setw(2)&lt;&lt;setfill('0')&lt;&lt;hrs&lt;&lt;endl; <br>
+<br>
+Hope you enjoyed reading and got something out of it.<br>
+Please post comments/suggestions(if any).</div>

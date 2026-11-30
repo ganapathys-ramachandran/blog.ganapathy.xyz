@@ -1,0 +1,111 @@
+{
+  "title": "Performance metrics of Computer Systems - 1",
+  "date": "2013-03-20T21:53:00.002-07:00",
+  "lastmod": "2013-03-20T21:53:33.384-07:00",
+  "url": "/2013/03/performance-metrics-of-computer-systems.html",
+  "tags": [
+    "Performance metrics of a system"
+  ],
+  "imported_from": "blogger"
+}
+
+<div>
+When we think about evaluating the performance of a system, some things that comes to our mind are<br>
+<br>
+a) Configuration and Flow that needs to be bench-marked.<br>
+b) Number of instances of node/server (1 or many ).<br>
+c) Duration of the task.<br>
+d) Tools that are gonna be used for analyzing and preparing report.<br>
+e) Existing benchmark report of the system for comparing the new data.<br><br>Let
+ me give you my idea on each of the above aspects as well as my views on
+ performance metrics of a system. Specifically let me discuss about "<i>arriving&nbsp; at benchmarks when we release the Version 1 of the software</i>" in this blog. <br>
+<br>
+consider a simple coin toss :)&nbsp; Yeah its about probability and queuing :D <br>
+How are we going to measure the performance of this toss? <br>
+a) May be height travelled by the coin ?<br>
+b) Number of flips it makes? etc etc.<br>
+<br>
+We use <i>"laws of physics"</i> as a tool to measure the performance metrics of the coin.<br>
+<br>
+Now
+ consider a system where messages are received, parsed and given to 
+various components and sent back. This kind of system is called <i>Open system</i>.<br>
+<br>
+There is one more type of system called <i>Closed System</i>.
+ Interpret it to a CI machine where CI-coordinators submit jobs which 
+in-turn is executed on a set of machines ( servers ) and returns back to
+ idle state.<br>
+<br>
+Our software (Version 1) can be open or 
+closed. As we don't have any previous benchmarks for this software, we 
+have to arrive at a theoretical bench-mark so that we are able to 
+ascertain the practical measurements.<br>
+<br>
+So how do we arrive at theoretical benchmarks? <br>
+Using Queuing models :-). Yeah its all maths buddy :D<br>
+<br>
+For those who have taken a Queuing course, these things should not be new. Others please continue reading.<br>
+<br>
+As we are used to event-driven programming, lets continue our thoughts using this.<br>
+<br>
+What is event-driven programming? <br>
+Some
+ events happen and based on the event we execute some tasks ( code ). 
+After this may be the server goes to wait state to handle next set of 
+events.<br>
+<br>
+So lets define 4 set of events.<br>
+a) Customers / Messages arrive randomly (which we call Poisson arrivals)<br>
+b) Customers / Message wait in queue for getting processed. <br>
+c) They get processed. ( called exponential service times)<br>
+d) They leave the system ( our system memory allocs are put back to pool. )<br>
+<br>
+Of-course
+ there are certain systems where messages arrive at fixed time slots 
+like burst ( Systems like ALOHA / Slotted ALOHA uses something like 
+this. Other case may be where attacker is trying to send a burst message
+ causing buffer overflows in network elements) or what not.<br>
+<br>
+So having defined these events we can categorize our system ( software ) as M/M/N/K system.<br>
+First
+ M denotes the arrival rate of messages into our system. Second M 
+denotes the rate at which it is processed. N denotes the number of 
+servers handling our messages and K denotes the system capacity.<br>
+<br>
+Why do we have two M's ?<br>
+Aren't the messages going to be served in the order they arrive?<br>
+<br>
+No.
+ Most systems have some thing called classes similar to IntServ/DiffServ
+ model where customers paying more are grouped into higher classes and 
+have better experience while those pay low have lower experience 
+comparatively.<br>
+<br>
+Also consider the case where server is bombarded with lots of requests it can't handle. What can server do now ?<br>
+<br>
+It can delay the person entering the system through some protocols like Stateless Cookie protocol<br>
+i.e
+ if some one sends INVITE message in case of SIP protocol or SYN message
+ in case of TCP the server handling it can send a reply asking him to 
+solve a hardest puzzle/ calculating a hash which would take sufficient 
+amount of time for the sender to compute and reply. In the mean time 
+server clears the messages in its queue and is ready to accept new 
+connections.<br>
+<br>
+So we are deliberately delaying the 
+customer entering the system. This happens with IRCTC [ Indian Railway 
+Reservation Systems Servers :) ] <br>
+<br>
+So coming back to our M/M/N/K model, this model has a set of predefined formulas through which<br>
+one
+ can arrive at various metrics of system like throughput, delay, waiting
+ time of customer(message), time spent by the message in the system etc.<br>
+<br>
+Using
+ these values along with the system parameters one can arrive at the 
+theoretical bench-mark of a system and then use it to compare with 
+practical data of our version1 software.<br>
+&nbsp; <br>
+Let us conclude it for now. Other factors would be posted gradually.<br>
+Hope you got something out of this post.<br>
+Please post comments/feedback (if any).</div>

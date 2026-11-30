@@ -1,0 +1,13 @@
+<aside class="author" aria-label="About the author">
+  <a href="{{ site.Params.homepage }}" class="author-photo-link" tabindex="-1" aria-hidden="true">
+    <img class="author-photo" src="{{ site.Params.authorPhoto | relURL }}" width="72" height="72" alt="">
+  </a>
+  <div>
+    <p class="author-name"><a href="{{ site.Params.homepage }}">{{ site.Params.author }}</a></p>
+    <p class="author-bio">{{ site.Params.authorBio }}</p>
+    <p class="author-links">
+      <a href="{{ site.Params.homepage }}">Full profile →</a>
+      {{- with site.Params.linkedin }} · <a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{{ end }}
+    </p>
+  </div>
+</aside>

@@ -1,0 +1,98 @@
+{
+  "title": "My experiences with Thread safe code - 1",
+  "date": "2013-03-15T13:23:00.001-07:00",
+  "lastmod": "2013-03-17T09:00:20.801-07:00",
+  "url": "/2013/03/writing-thread-safe-code.html",
+  "tags": [
+    "my experiences with thread safe code",
+    "suggestions on thread safe code"
+  ],
+  "imported_from": "blogger"
+}
+
+<div>
+In this post, let me share my views and experiences about things to be done while coding in a distributed environment with respect to thread safety.<br>
+<br>
+Persons
+ who had taken a course on operating systems would be knowing about thread safe code. For those who doesn't know anything about it, 
+as always let me give a gist.<br>
+<br>
+What is thread?<br>
+Thread is a light weight process.<br>
+<br>
+What is process?<br>
+A process is a program in execution.<br>
+<br>
+For
+ example : Consider microsoft word. When you open it, the process starts
+ running i.e this program is in execution. This program has lots of 
+features like spell check, auto correct etc which are independent 
+threads running along with it.<br>
+<br>
+In a single threaded 
+process, only one flow of control exist.&nbsp; The code executed by these 
+processes&nbsp; need not be thread-safe. In multithreaded programs, the same 
+functions and the
+same resources may be accessed concurrently by several flows of control.<br>
+<br>
+Let me explain thread-safeness&nbsp; through an example.<br>
+<br>
+Consider the case where there are group of people who come together to perform a particular task.<br>
+Each people has a role i.e they have some boundaries/memory which they don't cross.<br>
+Ex : Hadoop/GFS(Chubby)/Open Stack etc. <br>
+<br>
+To illustrate still more, consider a bathroom.<br>
+Only one person can use it at a time. Other persons should wait for their turn.<br>
+<i><br></i>
+<i>A thread-safe code protects shared resources from concurrent
+access by locks.&nbsp;</i><br>
+<i>Thread safety concerns only the implementation of
+a function and does not affect its external interface.</i><br>
+<br>
+For further info please read <a href="http://pic.dhe.ibm.com/infocenter/aix/v7r1/index.jsp?topic=%2Fcom.ibm.aix.genprogc%2Fdoc%2Fgenprogc%2Fwriting_reentrant_thread_safe_code.htm" rel="noopener noreferrer">this.</a> <br>
+<br>
+So having defined some basics of thread safe function, let me share my experiences on it.<br>
+<br>
+If you had read my previous post on <a href="http://ganumurali.blogspot.com/2013/03/my-views-and-experience-with-design.html" rel="noopener noreferrer">design patterns</a>
+ , I would have spoken about something called service and session. I was
+ writing a separate library in my previous concern where the objective was to 
+provide some features like calculating current time and 
+attaching to message based on customer specified version.<br>
+<br>
+This
+ 
+library written would be loaded by the service using dlopen and would be
+ accessed for each and every session. So for calculating the current 
+time, I was looking for some system calls which would return me the 
+time/date etc and I came across this function called <a href="http://www.cplusplus.com/reference/ctime/localtime/" rel="noopener noreferrer">localtime</a>. I was happy, used it &amp; finished my implementation and was waiting for code review comments from my technical lead.<br>
+<br>
+To my shock, the implementation was not supposed to be done in the way I had done.<br>
+My usage was proper. I have used proper libc function which is a tested code.<br>
+<br>
+But then why?<br>
+<br>
+I missed seeing the below one in&nbsp; the <a href="http://www.cplusplus.com/reference/ctime/localtime/" rel="noopener noreferrer">local time</a> function.<br>
+<br>
+/***********************<br>
+The function accesses the object pointed by timer.<br><br>The function also accesses and modifies a shared internal object, which may introduce data races on concurrent calls to <a href="http://www.cplusplus.com/gmtime" rel="noopener noreferrer">gmtime</a> and localtime. Some libraries provide an alternative function that avoids this data race: localtime_r.<br>
+
+***********************/<br>
+<i>I should have used localtime_r function () . Why ?</i><br>
+<br>
+Because there can be multiple parallel sessions running in the server and there is a potential chance of multiple sessions accessing this library at same time leading to corruption.<br>
+I was thankful as it was caught in review stage else it would have leaked after deployment.<br>
+<br>
+So the lesson learnt from this<br>
+<br>
+<b><i>"If
+ you are programming in a multithreaded environment and you are looking 
+for system functions defined in libc kind of libraries, confirm whether 
+it is thread safe or not and then use it".</i></b><br>
+<br>
+However there are many others which i would post gradually. I just glossed over some things in this post.<br>
+<br>
+Thanks for reading. Lets conclude it for now about my view/experience on writing thread-safe programs.<br>
+<br>
+Please post any comments/suggestions so that I can improve.<br>
+&nbsp; <br>
+<br></div>

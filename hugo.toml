@@ -1,0 +1,48 @@
+baseURL = "https://blog.ganapathy.xyz/"
+locale = "en-US"
+title = "Programmer's Insight"
+enableRobotsTXT = true
+disableKinds = ["section"]
+
+[params]
+  description = "Stack traces from a mind that occasionally segfaults: notes on distributed systems, Go, system design and security."
+  author = "Ganapathy Subramanian Ramachandran"
+  homepage = "https://www.ganapathy.xyz"
+  linkedin = "https://linkedin.com/in/ganapathysubramanianr"
+  authorPhoto = "images/ganapathy.jpg"
+  authorBio = "By day I work on secure, distributed systems at Palo Alto Networks. Every now and then my mind segfaults, and the stack trace ends up here as a blog post. Usually about Go, system design or security."
+  # Ko-fi username (the part after ko-fi.com/). Leave empty to hide the support button.
+  kofi = "ganapathy"
+
+[taxonomies]
+  tag = "tags"
+
+[permalinks]
+  # New posts use the same shape as the old Blogger URLs. Imported posts pin `url` in front matter.
+  [permalinks.page]
+    posts = "/:year/:month/:slug.html"
+
+[markup]
+  [markup.highlight]
+    noClasses = false   # emit CSS classes, not inline styles (keeps the CSP strict)
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+
+[services.rss]
+  limit = 20
+
+[minify]
+  minifyOutput = true
+
+[security]
+  # Imported Blogger posts are HTML. They are sanitized by tools/import_blogger.py and
+  # tests/test_content.py fails the build if unsafe markup appears in content/.
+  allowContent = ['! ^text/org$']
+  enableInlineShortcodes = false
+  [security.funcs]
+    getenv = ["^HUGO_"]

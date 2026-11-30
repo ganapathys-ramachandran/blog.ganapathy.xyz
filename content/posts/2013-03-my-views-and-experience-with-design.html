@@ -1,0 +1,114 @@
+{
+  "title": "My views and experience with Design patterns - Part 1",
+  "date": "2013-03-11T23:34:00.003-07:00",
+  "lastmod": "2013-03-15T18:28:29.385-07:00",
+  "url": "/2013/03/my-views-and-experience-with-design.html",
+  "tags": [
+    "Design Patterns"
+  ],
+  "imported_from": "blogger"
+}
+
+<div>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <br>
+As it is said in almost all design pattern books, any real time problem can't be solved with just one design pattern. All are intertwined.<br>
+<br>
+Assume we are producer. May be say we are developing an SDK.<br>
+Lets see what all patterns can be present.<br>
+<br>
+1) Always have a factory which manufactures objects ( Factory pattern )<br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; some function like getInstance() or getFactoryObject()-&gt;createA() , getFactoryObject()-&gt;createB() is fine. <br>
+<br>
+2)&nbsp; Expose API's to consumer which is simple ( Facade pattern )<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The API's should be simple for the consumer to fill values hiding the underlying complexity of the system.<br>
+<br>
+3) As most of the systems being developed are distributed in nature, try having proxies in your code.<br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Say. For example we have n processes (services) sending/receiving messages and processing the request and these process rely on our SDK.<br>
+<br>
+Now we shall have design's like<br>
+<br>
+a) Having a recvBufferQ which receives the message and a thread keeps on polling this Queue to take this message to put in some other Queue based on type of message or any criteria.<br>
+<br>
+b) The other way we could think of is identifying each message as new session and subsequent requests belong to same session if it comes from the same user.<br>
+<br>
+To be more clear on this lets define something called a Service and Session.<br>
+<br>
+Service : A service is one which does a particular job. For example : Order processing , Payroll processing, Query processing, Call Processing. It is a single object.<br>
+<br>
+Session : A Session is one which is associated with this service. There can't be any session without service. It can be correlated to users who are performing those operations. So lets associate each user to one particular session.<br>
+<br>
+For example : If A orders something or searches something using amazon.com or google.com or anyother sites, his query goes to a particular service which in turn gets a unique session object for this user and he is permitted/not permitted to do operations based on session state.<br>
+<br>
+For persons who have done<br>
+a) Theory of Computing course, visualize it to an Automata or Turing Machine.<br>
+b) Probability &amp; Queuing course, visualize it to M/M/N/K system.<br><br>Once the user logs out, the session is no longer associated with the user and is deleted. May be we can dump the object state to DB for charging him in case of call processing system / auditing him later / placing ads based on previous session history etc etc.<br>
+<br>
+So now as we said each user is treated as a new session. Now we can't handle all those requests using a single class implementation. It will obviously lead to adding locks, processing delays leading to performance bottleneck and dropping of messages leading to 503 Service Unavailable. This can be visualized in a different way where attacker keeps on creating N number of sessions and not releasing those sessions causing the server to overshoot its memory leading to 503.<br>
+<br>
+Lets get back to design patterns. As a single class implementation can't handle all requests we have to delegate the requests to a different person. We can either use the queue method to give it to each process based on some factor or we can go with something called proxies.<br>
+<br>
+Lets define new terminologies called Service Proxy and Session Proxy.<br>
+A session proxy is one&nbsp; which handles the requests on behalf of the session.<br>
+A service proxy is a client side proxy of a service.<br>
+<br>
+If you are interested more try understanding <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/dd430452%28v=vs.85%29.aspx" rel="noopener noreferrer">http://msdn.microsoft.com/en-us/library/windows/desktop/dd430452%28v=vs.85%29.aspx.</a><br>
+<br>
+So how many sessions do we create ?<br>
+Ans : Here comes the concept of Object Pool.<br>
+<br>
+Ideally it is based on the load of the webpage / server or based on some heuristics.<br>
+We can initialize huge sessions and place it an object pool and mark it idle. Every time a request arrives the session is used and returned back. Before returning back to the object pool, the user state may be recorded in DB. There can be a separate service which uses some API's to analyze this session object and use that information to display Ad's or get the user email ID and spam him :P and what not :).<br>
+<br>
+How long should we maintain a session?<br>
+May be we can run a timer which is done in most of the systems and erase it once the timer fires.<br>
+<br>
+Should we create more sessions on-demand?<br>
+Of course yes. Say if 90% of object pool are in use, there is a potential chance of it to reach 100%, so may be the service can add some more new sessions to object pool.<br>
+<br>
+How can we add new sessions to an existing object pool?<br>
+Think of it as a linked list. There is Node1 which points to the 1st object pool. Now we can create node 2 and initialize with another chunk and keep on repeating this. <br><br>I talked about exposing cool API's, hiding the complex implementation to consumer.<br>
+Now these API's usually have an input parameter and output parameter.<br>
+Input param should be some structure where customer fills some values and may be a system call happens based on those and the guy who receives the call fills the output param with values.<br>
+<br>
+Customer may/may not fill all values. For example consider a job portal where there are lots of fields which are mandatory and fields which are optional. Any programmer(who doesn't sleep while coding :P ) would initialize all the member variables in constructor thereby ensuring values for optional params also.<br>
+<br>
+What if we need to modify this API future? Are we permitted to add new variables or new structures?<br>
+<br>
+DEFINITELY NOT.<br>
+<br>
+Why?<br>
+The size of the object changes. To illustrate more, lets say customer one uses your library builds his application. Later he needs some updated feature version of the library. Now if you modify an existing API, the newly built application would work fine.<br>
+<br>
+What happens to applications which are already running? <br>
+when that call is made for the API which is modified the app COREDUMP's&nbsp; :) similar to my mind right now :)<br>
+<br>
+So how do we solve this problem?<br>
+1) The API defined initially should not have an object as parameter. Instead we can define it as an AutoPtr.<br>
+<br>
+2) If some new features needs to be added instead of adding new objects we shall define something called Extension Ptr.<br>
+<br>
+class A<br>
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // mandatory features.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Extension<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ExtensionAutoPtr B;<br>
+<br>
+}; <br>
+<br>
+Now this class B can be used to add new features.<br>
+The API exposed to customer can be Func(AutoPtrofA,RetAutoPtrofA)<br>
+<br>
+Now how do we decide whether some variable is set by user or not?<br>
+Naive approach would be to check by comparing the values with the initialized values in the constructor.<br>
+<br>
+Is there any other way?<br>
+Think of it. Variable storage differs based on type. For ex : char occupies 1 byte, structures occupy the size of it, union occupies the max value defined it.&nbsp; So to decide whether an object has&nbsp; a value set or not we can use char which occupies 1 byte or may be a boolean with each variable/object initialized to false instead of iterating through all variables inside a complex structure or checking with initial values.<br>
+<br>
+When the objects value is set by the consumer this boolean variable associated with the object has the value true which means consumer has set it else not.<br>
+<br>
+Lets conclude it for now about my view on design patterns - part 1 .<br>
+<br>
+I hope readers understood something about design patterns.<br>
+<br>
+Kindly do read my other blogs and give feed back so that i can improve :)<br><br></div>

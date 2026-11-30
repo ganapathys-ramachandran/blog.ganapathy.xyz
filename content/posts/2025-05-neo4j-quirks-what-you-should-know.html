@@ -1,0 +1,103 @@
+{
+  "title": "Neo4j Quirks: What You Should Know Before Going Graph",
+  "date": "2025-05-05T00:44:00.000-07:00",
+  "lastmod": "2025-05-26T00:47:00.518-07:00",
+  "url": "/2025/05/neo4j-quirks-what-you-should-know.html",
+  "tags": [],
+  "imported_from": "blogger"
+}
+
+<p><strong>Intro</strong></p>
+<p>Neo4j is a powerful graph database, but like any tool, it comes with its own set of quirks—things that can trip up even experienced developers if they're expecting traditional RDBMS or NoSQL behavior. This post summarizes key “gotchas” you should be aware of when adopting Neo4j in real-world applications.</p>
+<hr>
+<h3>1. Relationship Directions Matter (Even When You Think They Don’t)</h3>
+<p>Neo4j relationships are directed:<br>
+<code>(a)-[:FRIENDS_WITH]-&gt;(b)</code> is not the same as <code>(b)-[:FRIENDS_WITH]-&gt;(a)</code></p>
+<p><strong>Quirk:</strong><br>
+When querying, you must match the direction unless explicitly saying otherwise:</p><pre><div><div><code>MATCH (a)-[:FRIENDS_WITH]-(b) // direction-agnostic
+</code></div></div></pre>
+<p><strong>Real-World Impact:</strong><br>
+Queries may silently return nothing if you match the wrong direction.</p>
+<hr>
+<h3>2. Large Fanouts Can Kill Performance</h3>
+<p><strong>What It Means:</strong><br>
+A single node with thousands (or millions) of outgoing relationships becomes a performance bottleneck.</p>
+<p><strong>Quirk:</strong><br>
+Even with indexes, traversals involving large fanouts are slow unless carefully limited.</p>
+<p><strong>Tip:</strong><br>
+Avoid "celebrity nodes" or batch them with pagination:</p><pre><div><div><code>MATCH (u:User)-[:FOLLOWS]-&gt;(f:User)
+WHERE u.name = "Ganapathy"
+RETURN f SKIP 0 LIMIT 100
+</code></div></div></pre>
+<hr>
+<h3>3. Indexing Is Not as Granular as SQL</h3>
+<p><strong>Quirk:</strong><br>
+Neo4j indexes work only on <strong>node properties</strong>, not relationship properties or full-path matches.</p>
+<p><strong>Example:</strong><br>
+You can't index a path like <code>(a)-[:KNOWS]-&gt;(b)</code>.</p>
+<p><strong>Tip:</strong><br>
+Use composite indexes or materialize paths into nodes if needed.</p>
+<hr>
+<h3>4. Orphaned Relationships Are Impossible by Design</h3>
+<p><strong>Quirk:</strong><br>
+You can’t create a relationship without linking it to two nodes.</p>
+<p><strong>Good News:</strong><br>
+This enforces graph integrity.</p>
+<p><strong>Bad News:</strong><br>
+You need to clean up nodes and relationships together:</p>
+<pre><div><div><br></div><div><code>MATCH (a)-[r]-&gt;()
+DELETE r, a
+</code></div></div></pre>
+<hr>
+<h3>5. Aggregations and <code>COLLECT</code> Can Confuse New Users</h3>
+<p><strong>Example:</strong></p><pre><div><div><code>MATCH (p:Person)-[:KNOWS]-&gt;(f)
+RETURN p.name, COLLECT(f.name)
+</code></div></div></pre>
+<p><strong>Quirk:</strong><br>
+The <code>COLLECT()</code> function creates lists, but mixing it with non-grouped values can lead to errors or misinterpretation.</p>
+<p><strong>Tip:</strong><br>
+Always think in terms of how the result should group—Neo4j isn’t a traditional GROUP BY system.</p>
+<hr>
+<h3>6. No Strong Schema Enforcement</h3>
+<p><strong>Quirk:</strong><br>
+Neo4j is schema-optional—labels and property types are not strictly enforced.</p>
+<p><strong>Consequence:</strong><br>
+You can accidentally insert inconsistent data (e.g., <code>age</code> as string vs number).</p>
+<p><strong>Mitigation:</strong><br>
+Use <code>CONSTRAINT</code> and <code>ASSERT</code> where possible:</p><pre><div><div><code>CREATE CONSTRAINT ON (p:Person) ASSERT p.id IS UNIQUE
+</code></div></div></pre>
+<hr>
+<h3>7. Transactions Can Be Subtle in Cypher</h3>
+<p><strong>Quirk:</strong><br>
+Using the browser or driver may hide transactional nuances.</p>
+<p><strong>Gotcha Example:</strong><br>
+Running <code>CREATE</code> in one query and expecting it to exist in a separate query in the same session may fail if autocommit isn't used.</p>
+<p><strong>Fix:</strong><br>
+Wrap related operations in a transaction when using the driver:</p><pre><div><div><code>tx := session.BeginTransaction()
+tx.Run(...)
+// commit explicitly
+</code></div></div></pre>
+<hr>
+<h3>8. Testing and Cleanup Require Thoughtful Design</h3>
+<p><strong>Quirk:</strong><br>
+Neo4j's test environments don't reset easily unless you clean manually.</p>
+<p><strong>Tip:</strong><br>
+Create a <code>:TestRun</code> node that relates to all temporary data, and clean it up:</p>
+<pre><div><div><br></div><div><code>MATCH (:TestRun)-[*]-&gt;(n)
+DETACH DELETE n
+</code></div></div></pre>
+<hr>
+<h2>✅ Final Thoughts</h2>
+<p>Neo4j is expressive and great for certain data models—but it’s not magic. Understanding its quirks early helps avoid performance and correctness pitfalls.</p>
+<p><strong>Recommended Next Steps:</strong></p>
+<ul>
+<li>
+<p>Monitor with <a>APOC</a></p>
+</li>
+<li>
+<p>Use <a>EXPLAIN / PROFILE</a> for every query</p>
+</li>
+<li>
+<p>Design your data model with traversal in mind</p>
+</li>
+</ul>

@@ -1,0 +1,74 @@
+{
+  "title": "Life as a Random Oracle Model: How We Cache Our Social Interactions",
+  "date": "2013-02-24T12:03:00.001-08:00",
+  "lastmod": "2025-03-01T10:05:03.103-08:00",
+  "url": "/2013/02/random-oracle-model-life.html",
+  "tags": [
+    "Random Oracle Model with Life"
+  ],
+  "imported_from": "blogger"
+}
+
+<div><h2>Understanding the Random Oracle Model</h2>
+<p>For those who are new to this term "Random Oracle Model," let me give a gist.</p>
+<p>Given a query, this model returns a result. But how does it return? If it has already seen the query, it just returns the result in O(1) time; otherwise, it does a lookup operation in evaluating and returning the result.</p>
+<p>It can be interpreted as a form of permanent caching and is used in almost all cryptographic algorithms. For more info, check <a href="http://en.wikipedia.org/wiki/Random_oracle" rel="noopener noreferrer">this Wikipedia article</a>.</p>
+<h2>The Human Random Oracle</h2>
+<p>Then I thought about the way we live our lives. It sounded similar to me. Maybe these models were invented by those who were able to model these data structures based on their personal life—or I'm just a douche :)</p>
+<p>Anyway, here's the thing: everyone should have similar examples in their life. We come across many people in our lives. We maintain a cache for those people with whom we want to always move or respond. For others, it's just a random response or no response.</p>
+<h2>Random Oracles in Interviews</h2>
+<p>Consider you're attending an interview. The interviewer asks a question which you've already come across. Now what would you do? Would you behave like a random oracle model? :)</p>
+<p>Would you answer the question instantly as you know the solution already, or drag out the time doing fake thinking, returning some false positives similar to a bloom filter... and finally give the solution?</p>
+<p>I would suggest notifying the interviewer that you've already come across this question and use ROM in your head to provide the answer directly. But many people don't do that. They act like they've seen it for the first time.</p>
+<p>To be frank, I was educated by my undergrad college seniors not to respond quickly though I knew the answer...</p>
+<h2>Social Caching and Response Mechanisms</h2>
+<p>Let's consider another example: your friend introduces you to their friend. Do we immediately consider the new person a friend? I guess not. Most of us just remember them, and when we see them on another occasion, we greet them and that's it. We maintain a cache for this person, but we're responding to them with answers which may or may not satisfy them.</p>
+<h2>A Case Study in Social Oracle Failure</h2>
+<p>Recently, one of my friends came across this situation. Let's use notations for privacy:</p>
+<p>Let A, B, C be three persons defined as follows:</p>
+<ul>
+<li>A - My friend</li>
+<li>B - A's friend</li>
+<li>C - B's friend who is not A</li>
+</ul>
+<p>The following events took place:</p>
+<ol>
+<li>C had gone to his home country for vacation.</li>
+<li>A had asked B to get some items from persons who are returning from that country.</li>
+<li>B informs C.</li>
+<li>C brought those items as requested by B.</li>
+<li>Now C brings those items back.</li>
+<li>A queries B and reaches C's house.</li>
+</ol>
+<p>Now, whenever someone visits your house, it's common to greet them with drinks or sweets, learn about them, and rejoice with them if there are any common moments. In this case, A was taken aback by C's behavior:</p>
+<p>C: "Oh. It was you. Good. Good... Okay. Here is your item which was requested by B. Have it."
+A: "Thanks for bringing it. [Some pleasant conversation]"</p>
+<p>// C and A stare at each other for some time. A expects C to welcome him and ask him to take a seat.</p>
+<p>C: "Make yourself comfortable. Take some sweets [pointing to some room]."
+C leaves the scene.
+A: Perplexed on what to do, leaves.</p>
+<p>Why did C behave like that?</p>
+<ol>
+<li>Probably C had already known about A that he is difficult through some other person D.</li>
+<li>He was so busy that he didn't have the courtesy to explain to A.</li>
+<li>He himself observed A and made a quick judgment.
+...or whatever.</li>
+</ol>
+<p>Maybe you can justify that I'm in the wrong here, so is A, and that's the reason C behaved like that.</p>
+<p>If any of the above cases were true, C should not have brought those items for A when informed by B. It's better to avoid getting committed rather than taking on such tasks and making the situation awkward.</p>
+<p>This could be compared with stories a programmer takes for implementation: either take a requirement and implement it correctly, or don't take it at all.</p>
+<h2>The Courtesy Protocol</h2>
+<p>Random Reader: "I already have lots of friends. I don't want anyone new in my group."
+My answer: "Yeah, buddy. Sure. But one should have the courtesy to politely decline the new person."</p>
+<p>Is that the reason Facebook came up with lists, groups (secret, closed, etc.), and the ability to block updates from people who are still on your friend list? :)</p>
+<h2>Coming Back to the Original Theory</h2>
+<p>Are we violating the Random Oracle Model in our lives?</p>
+<p>Now you might ask why we need to follow the Random Oracle Model. I'm not advising anyone to follow this model. I just noticed that our life design patterns are akin to this.</p>
+<p>I guess all of us are selfish in one way or another.</p>
+<p>We use the model only when it benefits us, or we behave in a way similar to existing models :)</p>
+<p>It can be business, personal, or anything.</p>
+<h2>The Ultimate Question</h2>
+<p>So one more question arises: Is life deterministic enough to be accommodated into some model?</p>
+<p>What do you think about this?</p>
+<hr>
+<p><em>[For readers who made it through this philosophical exploration, thank you very much for visiting my blog. Please post comments on what you feel as well as suggestions so that I can improve my writing.]</em></p></div>

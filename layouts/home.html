@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ site.Title }}</h1>
+  <p>{{ site.Params.description }}</p>
+  {{- with site.Params.kofi }}{{ partial "kofi.html" (dict "user" .) }}{{ end }}
+</section>
+{{ partial "author.html" . }}
+{{ partial "post-list.html" (where site.RegularPages "Section" "posts") }}
+{{ end }}

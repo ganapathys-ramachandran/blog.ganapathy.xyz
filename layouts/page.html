@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="post">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read
+      {{- with .GetTerms "tags" }} ·
+        {{- range $i, $t := . }}{{ if $i }},{{ end }} <a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+      {{- end }}
+    </p>
+  </header>
+  <div class="content">
+    {{ .Content }}
+  </div>
+  <footer class="post-footer">
+    {{ partial "author.html" . }}
+    {{- with site.Params.kofi }}
+    <div class="support">
+      <p>Found this useful?</p>
+      {{ partial "kofi.html" (dict "user" . "label" "Buy me a coffee on Ko-fi") }}
+    </div>
+    {{- end }}
+    <nav class="pager" aria-label="More posts">
+      {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+      {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    </nav>
+  </footer>
+</article>
+{{ end }}
