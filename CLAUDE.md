@@ -7,12 +7,12 @@ Read `README.md` for everyday commands; this file records how it fits together a
 - Hugo 0.170.1 (Homebrew locally; pinned + sha256-verified in CI). Custom theme in `layouts/`
   (new template layout: `baseof.html`, `home.html`, `page.html`, `list.html`, `search.html`,
   `_partials/`), CSS in `assets/css/` (`main.css` + generated `syntax.css`). No npm in the repo.
-- Content: `content/posts/*.html` = 41 imported Blogger posts (JSON front matter, sanitized HTML).
+- Content: `content/posts/*.html` = 40 imported Blogger posts (the empty "AI" placeholder, `/2026/01/ai.html`, was deleted on 2026-12-01 at the user's request) (JSON front matter, sanitized HTML).
   New posts are Markdown via `hugo new content posts/<slug>.md` (archetype `archetypes/posts.md`).
 - `tools/import_blogger.py`: one-off importer (allowlist sanitizer, recovers code that Blogger stored
   as `<p>`, re-indents brace code, promotes a heading when a title is empty). `tools/make_og_bases.py`
   regenerates `assets/og/*.png`.
-- Tests: `hugo --gc --minify && python3 -m unittest discover tests` (29 tests). **Delete `public/`
+- Tests: `hugo --gc --minify && python3 -m unittest discover tests` (31 tests). **Delete `public/`
   first** if `hugo server` is running: it can leave localhost URLs in `public/` and fail the og:image test.
 
 ## URLs (must not break)
@@ -30,7 +30,9 @@ Read `README.md` for everyday commands; this file records how it fits together a
 - Search: Pagefind 1.6.0 runs **only in CI** (`npx pagefind --site public`); local runs of npx were
   refused by the permission classifier, so test search on the live site. UI: `static/js/search.js`.
 - `static/js/site.js`: copy buttons on code, "/" to search, visitor total.
-- Comments: giscus (Discussions enabled; category Announcements; ids in `hugo.toml`).
+- Comments: giscus (GitHub sign-in only; app installed 2026-12-01; Discussions category Announcements;
+  ids in `hugo.toml`). User decided **not** to add Gmail/Apple/anonymous sign-in or an HN-style
+  system (Remark42 was the candidate); don't re-propose unless asked.
 - Ko-fi: `params.kofi = "ganapathy"` (old Blogger link was ko-fi.com/V3K6210DM3). Plain links only.
 - Visitor counter: GoatCounter site `ganapathy` via no-JS pixel (`_partials/analytics.html`); footer
   shows GoatCounter `TOTAL.json` + `params.visitsOffset = 40000` (Blogger's count), fallback "40,000+".
@@ -39,6 +41,14 @@ Read `README.md` for everyday commands; this file records how it fits together a
 - CSP meta in `_partials/head.html`: scripts only from self (+ `wasm-unsafe-eval` for Pagefind) and
   giscus; `connect-src` self + the GoatCounter host; no inline scripts or styles. Tests enforce this.
 - Imported HTML is allowed via `security.allowContent`; tests fail on script/iframe/on*/javascript:.
+
+## Posts
+- New posts: Markdown in `content/posts/<name>.md`, URL `/yyyy/mm/<name>.html` (`uglyURLs.posts` +
+  `:contentbasename`; a test enforces it). Don't set a future time in `date` or Hugo skips the post.
+- Draft preview: `blog-drafts` in `ai-lab/.claude/launch.json` (port 1314, `--buildDrafts`).
+- 2026-12-01: published "I Moved My Blog Off Blogger With an AI Pair Programmer" (Experiments).
+- Footer disclaimer (`params.disclaimer`): "Opinions are my own and don't represent my employer."
+- `capitalizeListTitles = false` keeps tags as written ("AI"); Tags/Sections pages titled via `_index.md`.
 
 ## Voice (user-approved copy)
 - Home tagline: "Stack traces of my mind. No guarantees, but they compiled for me."
@@ -56,8 +66,8 @@ Read `README.md` for everyday commands; this file records how it fits together a
 - Commits use the GitHub no-reply email (repo-local `user.email`).
 
 ## Open items
-- User must install the giscus GitHub App on this repo for comments to work.
 - User should remove the custom domain from Blogger (posts remain on blogspot as a backup).
 - Old Blogger feed `/feeds/posts/default` and `/search/label/*` links 404; new feed is `/index.xml`.
-- Placeholder posts "AI" and "Stay tuned..." could be drafted/removed (ask first).
+- Placeholder post "Stay tuned..." (2024-10) is kept for now.
 - Some code examples are split across two blocks, as in the original posts.
+- Search snippets include the post header/outline text; could add `data-pagefind-ignore` to the outline.

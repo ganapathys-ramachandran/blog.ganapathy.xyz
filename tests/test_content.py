@@ -31,7 +31,7 @@ class ContentTest(unittest.TestCase):
             self.assertTrue(front["title"].strip(), p.name)
             urls.append(front["url"])
         self.assertEqual(len(urls), len(set(urls)), "duplicate URLs")
-        self.assertGreaterEqual(len(urls), 41)
+        self.assertGreaterEqual(len(urls), 40)
 
     def test_every_post_is_in_exactly_one_section(self):
         for p in POSTS.iterdir():
