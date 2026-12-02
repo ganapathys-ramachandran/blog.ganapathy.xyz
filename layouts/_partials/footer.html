@@ -15,6 +15,9 @@
       · <a href="{{ "/tags/" | relURL }}">Tags</a>
       · <a href="{{ "/index.xml" | relURL }}">RSS</a>
     </p>
+    {{- with site.Params.disclaimer }}
+    <p class="disclaimer">{{ . }}</p>
+    {{- end }}
   </div>
   {{ partial "analytics.html" . }}
 </footer>

@@ -2,6 +2,10 @@ baseURL = "https://blog.ganapathy.xyz/"
 locale = "en-US"
 title = "Programmer's Insight"
 enableRobotsTXT = true
+capitalizeListTitles = false   # keep tag names as written (e.g. "AI", not "Ai")
+# Posts are served as /yyyy/mm/name.html (like the old Blogger URLs), not /yyyy/mm/name/.
+[uglyURLs]
+  posts = true
 disableKinds = ["section"]
 
 [params]
@@ -13,6 +17,7 @@ disableKinds = ["section"]
   authorBio = "By day I work on secure, distributed systems at Palo Alto Networks. Every now and then my mind segfaults, and the stack trace ends up here as a blog post. Usually about Go, system design or security."
   # Ko-fi username (the part after ko-fi.com/). Leave empty to hide the support button.
   kofi = "ganapathy"
+  disclaimer = "Opinions are my own and don't represent my employer."
   # GoatCounter site code (the part before .goatcounter.com). Leave empty to disable counting.
   # Counting and the visitor total use plain images: no JavaScript, no cookies.
   goatcounter = "ganapathy"
@@ -33,7 +38,7 @@ disableKinds = ["section"]
 [permalinks]
   # New posts use the same shape as the old Blogger URLs. Imported posts pin `url` in front matter.
   [permalinks.page]
-    posts = "/:year/:month/:slug.html"
+    posts = "/:year/:month/:contentbasename"
   # Sections live at the top level: /stack-traces/, /learnings/, /experiments/
   [permalinks.term]
     categories = "/:slug/"

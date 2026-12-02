@@ -92,6 +92,18 @@ class BuiltSiteTest(unittest.TestCase):
         for anchor in re.findall(r'class="?toc-h[23]"?><a href="?#([^" >]+)', text):
             self.assertIn(anchor, ids)
 
+    def test_post_urls_are_html_files_not_directories(self):
+        """New posts must be /yyyy/mm/name.html like the Blogger ones, never /name.html/."""
+        bad = [p for p in PUBLIC.rglob("*.html") if p.is_dir()]
+        self.assertEqual(bad, [], f"post URLs built as directories: {bad}")
+        for p in POSTS.glob("*.md"):
+            text = p.read_text(encoding="utf-8")
+            if re.search(r"^draft\s*=\s*true", text, re.M):
+                continue
+            m = re.search(r"^date\s*=\s*(\d{4})-(\d{2})", text, re.M)
+            self.assertIsNotNone(m, p.name)
+            self.assertTrue((PUBLIC / m.group(1) / m.group(2) / f"{p.stem}.html").is_file(), p.name)
+
     def test_section_pages_are_built(self):
         for slug in ("stack-traces", "learnings", "experiments"):
             self.assertTrue((PUBLIC / slug / "index.html").is_file(), slug)

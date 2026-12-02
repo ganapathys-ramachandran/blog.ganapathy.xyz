@@ -201,5 +201,6 @@ pre code { background: none; padding: 0; }
 
 .site-footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1rem 0 2rem; color: var(--muted); font-size: 0.9rem; }
 .site-footer a { color: inherit; }
+.disclaimer { font-size: 0.85rem; margin: 0.25rem 0 0; }
 .visits { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
 .gc-pixel { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
