@@ -144,6 +144,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Search */
 .search-page { padding-top: 2.5rem; }
+.fun-page { padding-top: 2.5rem; }
+.fun-page h1 { margin: 0 0 1rem; }
+.fun-list { list-style: none; padding: 0; }
+.fun-list > li { display: flex; }
+.fun-list .shelf { flex: 1; }
 .search-page h1 { margin: 0 0 1rem; }
 .search-input {
   width: 100%; font: inherit; font-size: 1.1rem; padding: 0.7rem 0.9rem;

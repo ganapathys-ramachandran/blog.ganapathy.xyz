@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="fun-page">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <ul class="shelves fun-list">
+    {{- range .Params.projects }}
+    <li>
+      <a class="shelf section-experiments" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+        <span class="shelf-name">{{ .name }}</span>
+        <span class="shelf-desc">{{ .blurb }}</span>
+        <span class="shelf-count">{{ (urls.Parse .url).Host }} ↗</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

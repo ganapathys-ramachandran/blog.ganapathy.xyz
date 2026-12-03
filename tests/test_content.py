@@ -108,6 +108,12 @@ class BuiltSiteTest(unittest.TestCase):
         for slug in ("stack-traces", "learnings", "experiments"):
             self.assertTrue((PUBLIC / slug / "index.html").is_file(), slug)
 
+    def test_fun_projects_page_is_built_and_linked(self):
+        page = (PUBLIC / "fun-projects" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(page, r'href="?https://study\.amuse\.chat"?[ >]')
+        home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(home, r'href="?/fun-projects/"?[ >]', "header should link to Fun projects")
+
     def test_feed_and_404_exist(self):
         self.assertTrue((PUBLIC / "index.xml").is_file())
         self.assertTrue((PUBLIC / "404.html").is_file())
