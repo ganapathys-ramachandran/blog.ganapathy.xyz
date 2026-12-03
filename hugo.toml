@@ -10,7 +10,7 @@ disableKinds = ["section"]
 
 [params]
   description = "Stack traces of my mind. No guarantees, but they compiled for me."
-  author = "Ganapathy Subramanian Ramachandran"
+  author = "Ganu Ramachandran"
   homepage = "https://www.ganapathy.xyz"
   linkedin = "https://linkedin.com/in/ganapathysubramanianr"
   authorPhoto = "images/ganapathy.jpg"

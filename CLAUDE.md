@@ -51,6 +51,7 @@ Read `README.md` for everyday commands; this file records how it fits together a
 - `capitalizeListTitles = false` keeps tags as written ("AI"); Tags/Sections pages titled via `_index.md`.
 
 ## Voice (user-approved copy)
+- On the blog the author name is **Ganu Ramachandran** (`params.author`); the www site keeps the full name.
 - Home tagline: "Stack traces of my mind. No guarantees, but they compiled for me."
 - Author bio: "By day I work on secure, distributed systems at Palo Alto Networks. Every now and then my
   mind segfaults, and the stack trace ends up here as a blog post. Usually about Go, system design or
