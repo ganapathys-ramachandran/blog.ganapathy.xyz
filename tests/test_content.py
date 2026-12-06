@@ -117,6 +117,11 @@ class BuiltSiteTest(unittest.TestCase):
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertRegex(home, r'href="?/fun-projects/"?[ >]', "header should link to Fun projects")
 
+    def test_copyright_uses_the_full_name(self):
+        home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(home, r"© \d{4} <a [^>]*>Ganapathy Subramanian Ramachandran</a>")
+        self.assertIn("<copyright>© Ganapathy Subramanian Ramachandran</copyright>", (PUBLIC / "index.xml").read_text(encoding="utf-8"))
+
     def test_feed_and_404_exist(self):
         self.assertTrue((PUBLIC / "index.xml").is_file())
         self.assertTrue((PUBLIC / "404.html").is_file())

@@ -3,6 +3,7 @@ locale = "en-US"
 title = "Programmer's Insight"
 enableRobotsTXT = true
 capitalizeListTitles = false   # keep tag names as written (e.g. "AI", not "Ai")
+copyright = "© Ganapathy Subramanian Ramachandran"   # RSS <copyright>
 # Posts are served as /yyyy/mm/name.html (like the old Blogger URLs), not /yyyy/mm/name/.
 [uglyURLs]
   posts = true
@@ -11,6 +12,8 @@ disableKinds = ["section"]
 [params]
   description = "Stack traces of my mind. No guarantees, but they compiled for me."
   author = "Ganu Ramachandran"
+  # Full name for the copyright line (the byline above stays "Ganu Ramachandran").
+  copyrightName = "Ganapathy Subramanian Ramachandran"
   homepage = "https://www.ganapathy.xyz"
   linkedin = "https://linkedin.com/in/ganapathysubramanianr"
   authorPhoto = "images/ganapathy.jpg"

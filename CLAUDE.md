@@ -52,6 +52,8 @@ Read `README.md` for everyday commands; this file records how it fits together a
 
 ## Voice (user-approved copy)
 - On the blog the author name is **Ganu Ramachandran** (`params.author`); the www site keeps the full name.
+  The **copyright** line uses the full name **Ganapathy Subramanian Ramachandran** (`params.copyrightName`,
+  and top-level `copyright` for the RSS feed); user asked 2026-12-05. Byline, meta author and og:image keep "Ganu".
 - Home tagline: "Stack traces of my mind. No guarantees, but they compiled for me."
 - Author bio: "By day I work on secure, distributed systems at Palo Alto Networks. Every now and then my
   mind segfaults, and the stack trace ends up here as a blog post. Usually about Go, system design or
