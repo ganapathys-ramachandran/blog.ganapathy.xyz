@@ -29,6 +29,6 @@ description = "Small things I build for fun, mostly on weekends."
 [[projects]]
   name = "Little games for curious kids"
   url = "https://kids.amuse.chat/games/"
-  blurb = "Fifteen little games for kids: puzzles like Sudoku and Snail trail, word games, arcade games like the Dosa Dash motorbike race and Snakes & Ladders vs Botty, and a rangoli maker. Beginner to advanced. No sign-up, no ads, scores aren't even saved."
+  blurb = "Fifteen little games for kids: puzzles like Sudoku and Snail trail, word games, arcade games like the Dosai Dash motorbike race and Snakes & Ladders vs Botty, and a rangoli maker. Beginner to advanced. No sign-up, no ads, scores aren't even saved."
 +++
 Side projects that escaped the weekend. They're small, they're free, and they probably have bugs I haven't met yet.
