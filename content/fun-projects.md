@@ -7,13 +7,23 @@ description = "Small things I build for fun, mostly on weekends."
 
 # Each project becomes a card. Keep the copy short, humble and honest.
 [[projects]]
-  name = "Amuse: learn AI by chatting"
-  url = "https://study.amuse.chat"
-  blurb = "A free chat for kids (8 to 13) where Idly the rice cake and friends explain how AI works, with small games along the way. No sign-up, no ads, nothing stored."
+  name = "Amuse for kids"
+  url = "https://kids.amuse.chat"
+  blurb = "A small, free corner of the internet for kids (8 to 13): story lessons, a little instrument, and stories to listen to soon. No sign-up, no ads, nothing stored."
 
 [[projects]]
-  name = "Amuse: make music in your browser"
-  url = "https://music.amuse.chat"
+  name = "Idly's Big Brain Adventure: learn AI by chatting"
+  url = "https://kids.amuse.chat/study/ai/"
+  blurb = "A chat story where Idly the rice cake wakes up knowing nothing and learns how AI works, over 12 chapters with small games, hidden secrets and three endings."
+
+[[projects]]
+  name = "Botty's Big Day: learn to code"
+  url = "https://kids.amuse.chat/study/coding/"
+  blurb = "A coding story where kids program Botty the robot: exact instructions, mazes, loops and if/else. The story and mazes change a little every time."
+
+[[projects]]
+  name = "Make music in your browser"
+  url = "https://kids.amuse.chat/music/"
   blurb = "A little instrument for kids in the browser: piano and synth keys, drum pads, friendly sound knobs and a loop recorder. Every sound is made in code. No sign-up, no ads, nothing stored."
 +++
 Side projects that escaped the weekend. They're small, they're free, and they probably have bugs I haven't met yet.

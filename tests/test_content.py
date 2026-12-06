@@ -110,8 +110,10 @@ class BuiltSiteTest(unittest.TestCase):
 
     def test_fun_projects_page_is_built_and_linked(self):
         page = (PUBLIC / "fun-projects" / "index.html").read_text(encoding="utf-8")
-        self.assertRegex(page, r'href="?https://study\.amuse\.chat"?[ >]')
-        self.assertRegex(page, r'href="?https://music\.amuse\.chat"?[ >]')
+        for url in ("https://kids.amuse.chat", "https://kids.amuse.chat/study/ai/",
+                    "https://kids.amuse.chat/study/coding/", "https://kids.amuse.chat/music/"):
+            self.assertRegex(page, r'href="?' + re.escape(url) + r'"?[ >]', url)
+        self.assertNotRegex(page, r"(study|music)\.amuse\.chat", "old addresses are gone")
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertRegex(home, r'href="?/fun-projects/"?[ >]', "header should link to Fun projects")
 
