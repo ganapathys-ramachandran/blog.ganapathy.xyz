@@ -9,7 +9,7 @@ description = "Small things I build for fun, mostly on weekends."
 [[projects]]
   name = "Amuse for kids"
   url = "https://kids.amuse.chat"
-  blurb = "A small, free corner of the internet for kids: story lessons, little games, a little instrument, and stories to listen to soon. No sign-up, no ads, nothing stored."
+  blurb = "A small, free corner of the internet for kids: story lessons, little games, a little instrument, stories to read or hear, and an art studio. No sign-up, no ads, nothing stored."
 
 [[projects]]
   name = "Idly's Big Brain Adventure: learn AI by chatting"
@@ -30,5 +30,15 @@ description = "Small things I build for fun, mostly on weekends."
   name = "Little games for curious kids"
   url = "https://kids.amuse.chat/games/"
   blurb = "Fifteen little games for kids: puzzles like Sudoku and Snail trail, word games, arcade games like the Dosai Dash motorbike race and Snakes & Ladders vs Botty, and a rangoli maker. Beginner to advanced. No sign-up, no ads, scores aren't even saved."
+
+[[projects]]
+  name = "Stories to read or hear"
+  url = "https://kids.amuse.chat/stories/"
+  blurb = "Panchatantra tales retold in our own words, in English and Tamil. Tap 🔊 and the device reads aloud, with a different voice for each character. Nothing is sent anywhere."
+
+[[projects]]
+  name = "Art studio for kids"
+  url = "https://kids.amuse.chat/art/"
+  blurb = "A draw pad with mirror and kaleidoscope magic and stickers, and colouring pages with a new mandala every time. Pictures stay on the device."
 +++
 Side projects that escaped the weekend. They're small, they're free, and they probably have bugs I haven't met yet.
