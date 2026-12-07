@@ -9,7 +9,7 @@ description = "Small things I build for fun, mostly on weekends."
 [[projects]]
   name = "Amuse for kids"
   url = "https://kids.amuse.chat"
-  blurb = "A small, free corner of the internet for kids: story lessons, little games, a little instrument, stories to read or hear, and an art studio. No sign-up, no ads, nothing stored."
+  blurb = "A small, free corner of the internet for kids: story lessons, little games, a little instrument, stories to read, and an art studio. No sign-up, no ads, nothing stored."
 
 [[projects]]
   name = "Idly's Big Brain Adventure: learn AI by chatting"
@@ -32,9 +32,9 @@ description = "Small things I build for fun, mostly on weekends."
   blurb = "Fifteen little games for kids: puzzles like Sudoku and Snail trail, word games, arcade games like the Dosai Dash motorbike race and Snakes & Ladders vs Botty, and a rangoli maker. Beginner to advanced. No sign-up, no ads, scores aren't even saved."
 
 [[projects]]
-  name = "Stories to read or hear"
+  name = "Picture-book stories"
   url = "https://kids.amuse.chat/stories/"
-  blurb = "Panchatantra tales retold in our own words, in English and Tamil. Tap 🔊 and the device reads aloud, with a different voice for each character. Nothing is sent anywhere."
+  blurb = "Picture-book Panchatantra tales, retold in our own words, in English and Tamil."
 
 [[projects]]
   name = "Art studio for kids"
