@@ -34,7 +34,7 @@ description = "Small things I build for fun, mostly on weekends."
 [[projects]]
   name = "Picture-book stories"
   url = "https://kids.amuse.chat/stories/"
-  blurb = "Picture-book Panchatantra tales, retold in our own words, in English and Tamil."
+  blurb = "Picture-book stories in English and Tamil: the Ramayana and Panchatantra tales, retold gently in our own words."
 
 [[projects]]
   name = "Art studio for kids"
